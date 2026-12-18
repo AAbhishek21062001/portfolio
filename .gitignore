@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.local/
+*.sqlite*
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+*.pem
+.vercel/
+*.key

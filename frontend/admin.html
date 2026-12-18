@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard · Abhishek Anand</title>
+  <link rel="icon" href="assets/aa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body>
+  <svg hidden aria-hidden="true">
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="quiz" viewBox="0 0 24 24"><path d="M7 18H3V4h18v14h-8l-6 4Zm1-7 3 3 5-6"/></symbol>
+    <symbol id="vision" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 12a5 5 0 0 1 10 0 5 5 0 0 1-10 0Z"/></symbol>
+    <symbol id="transit" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16m-12 3.5h1m6 0h1M7 19v2m10-2v2"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/aa.svg" width="44" height="32" alt="Abhishek Anand"> Portfolio admin</a>
+      <a class="view" href="index.html" target="_blank" rel="noopener">View site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button id="logout" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="gate" role="status">
+      <noscript>Enable JavaScript to access your dashboard.</noscript>
+      <span>Checking your session…</span>
+      <a class="retry" href="admin.html" hidden>Try again</a>
+    </div>
+    <div id="dashboard" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="kicker">Workspace</p>
+          <h1>Dashboard<span>.</span></h1>
+        </div>
+        <button id="add" class="primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>New project</button>
+      </div>
+      <nav aria-label="Manage portfolio">
+        <button class="bare section-toggle" aria-pressed="true" aria-controls="projects">Projects <span id="total"></span></button>
+        <button class="bare section-toggle" aria-pressed="false" aria-controls="inbox">Inbox <span id="unread" hidden></span></button>
+        <button class="bare" id="refresh" aria-label="Refresh projects and inbox" title="Refresh">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3v7h-7M3 21v-7h7M21 10a9 9 0 0 0-16-4m-2 8a9 9 0 0 0 16 4"/></svg>
+        </button>
+      </nav>
+      <p id="feedback" role="status"></p>
+      <section id="projects" aria-label="Projects" tabindex="-1"></section>
+      <section id="inbox" aria-label="Inbox" tabindex="-1" hidden></section>
+    </div>
+  </main>
+
+  <template id="project-row">
+    <article class="project">
+      <div class="tile" aria-hidden="true"><svg class="icon"><use/></svg></div>
+      <div class="copy">
+        <p class="category"></p>
+        <h2></h2>
+        <p class="description"></p>
+      </div>
+      <div class="actions">
+        <button class="edit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1Zm9-9 5 5"/></svg>Edit</button>
+        <button class="delete" title="Delete project"><svg aria-hidden="true" class="icon"><use href="#trash"/></svg></button>
+      </div>
+    </article>
+  </template>
+
+  <template id="inbox-row">
+    <article class="message">
+      <div class="identity"><h2></h2><time></time></div>
+      <a class="sender"></a>
+      <p class="body"></p>
+      <div class="actions">
+        <a class="reply button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h11a7 7 0 0 1 7 7"/></svg>Reply</a>
+        <button class="mark"></button>
+        <button class="delete" title="Delete message"><svg aria-hidden="true" class="icon"><use href="#trash"/></svg></button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="project-form" method="dialog">
+      <div class="dialog-heading">
+        <h2 id="editor-title">New project</h2>
+        <button type="button" class="bare dismiss" aria-label="Close editor"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <fieldset class="fields">
+        <label>Project title<input name="title" required maxlength="100" autofocus></label>
+        <label>Category<input name="category" required maxlength="60" placeholder="e.g. Computer vision"></label>
+        <label class="full">Summary<textarea name="description" required maxlength="500" rows="3" placeholder="What does this project do and who uses it?"></textarea></label>
+        <label class="full">Details <span>(optional)</span>
+          <textarea name="details" rows="5" maxlength="5000" placeholder="Describe the problem, your approach and the result. Leave a blank line between paragraphs."></textarea>
+        </label>
+        <label>Technologies<input name="tech" required maxlength="520" placeholder="Python, PyTorch, Gradio" aria-describedby="tech-tip"><small id="tech-tip">Separate up to 12 entries with commas.</small></label>
+        <label>Illustration
+          <select name="visual">
+            <option value="code">Code</option>
+            <option value="vision">Image processing</option>
+            <option value="transit">Transport</option>
+            <option value="quiz">Quiz</option>
+          </select>
+        </label>
+        <label>GitHub URL <span>(optional)</span><input type="url" name="githubUrl" placeholder="https://github.com/…" maxlength="500"></label>
+        <label>Live demo URL <span>(optional)</span><input type="url" name="liveUrl" placeholder="https://…" maxlength="500"></label>
+      </fieldset>
+      <div class="dialog-footer">
+        <p role="alert"></p>
+        <button type="button" class="dismiss">Cancel</button>
+        <button type="submit" class="primary">Add project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+    <form method="dialog">
+      <div class="dialog-heading"><h2 id="confirm-title">Confirm deletion</h2></div>
+      <p id="confirm-copy"></p>
+      <div class="dialog-footer">
+        <p role="alert"></p>
+        <button type="button" class="dismiss" autofocus>Cancel</button>
+        <button type="submit" class="danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

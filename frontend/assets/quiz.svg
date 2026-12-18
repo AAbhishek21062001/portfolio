@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+ <defs>
+  <linearGradient id="bg" x2=".86" y2="1"><stop stop-color="#b5edff"/><stop offset=".5" stop-color="#6bc9ff"/><stop offset="1" stop-color="#3987ef"/></linearGradient>
+  <linearGradient id="sheet" x1=".2" y1="0" x2=".9" y2=".82"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f5fbff"/><stop offset="1" stop-color="#c6e4ff"/></linearGradient>
+  <linearGradient id="fold" x1=".2" x2=".8" y2=".6"><stop stop-color="#dfedff"/><stop offset="1" stop-color="#5e9aec"/></linearGradient>
+  <linearGradient id="bubble" x1=".2" y1="0" x2=".6" y2="1"><stop stop-color="#4080ff"/><stop offset="1" stop-color="#1a48df"/></linearGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="200%" height="220%"><feDropShadow dx="7" dy="24" stdDeviation="21" flood-color="#084194" flood-opacity=".33"/></filter>
+  <path id="spark" d="M0-22Q3-2 19 0 3 2 0 22-3 2-19 0-3-2 0-22Z" fill="#fff"/>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h800v520H0z"/>
+ <g stroke="white" opacity=".32"><circle cx="400" cy="260" r="211"/><circle cx="400" cy="260" r="276"/><circle cx="400" cy="260" r="344"/></g>
+ <path d="M-30 373C213 256 175 493 52 485S84 332 271 315M552 104C632 79 646 19 739 42S862 305 626 492" stroke="#fff" stroke-width="3.5" stroke-dasharray="8 13" stroke-linecap="round" opacity=".86"/>
+ <g filter="url(#shadow)">
+  <g transform="translate(137 114) rotate(-13)">
+    <path d="M-46-36Q-46-54-25-54H43Q63-54 63-33V16Q63 35 44 35H34L39 57 10 35H-26Q-46 35-46 15Z" fill="url(#bubble)" stroke="#b5e5ff" stroke-width="2"/>
+    <path d="M-6-21C-6-42 28-42 26-22 25-9 9-10 9 1M9 15v1" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(641 378) rotate(12)">
+   <path d="M-64-21Q-64-47-38-47H36Q64-47 64-21V19Q64 43 40 43H-10L-45 68-41 43Q-64 43-64 19Z" fill="url(#bubble)" stroke="#9cd6fe" stroke-width="2"/>
+   <path d="m-24-4 15 16 34-33" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(3 400 260)">
+   <path d="M310 294 337 397Q342 413 355 401L427 334 545 123Z" fill="#528acf"/>
+   <path d="M178 239Q151 229 179 215L581 56Q608 46 603 76L535 426Q531 450 508 434L347 316 315 286Z" fill="#96bdee"/>
+   <path d="M175 228Q150 219 180 207L582 49Q606 40 601 68L534 416Q530 439 509 425L357 313 535 116 310 278Z" fill="url(#sheet)" stroke="white" stroke-width="3"/>
+   <path d="M308 279 530 110Q545 100 540 110L355 312 342 398Z" fill="url(#fold)"/>
+   <path d="M358 312 536 116 491 178Z" fill="#fff"/>
+  </g>
+ </g>
+ <use href="#spark" transform="translate(691 172)"/><use href="#spark" transform="translate(234 400) scale(.81)"/><use href="#spark" transform="translate(94 278) scale(.61)"/><use href="#spark" transform="translate(314 77) scale(.64)"/>
+</svg>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in · Abhishek Anand</title>
+  <link rel="icon" href="assets/aa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="js/auth.js"></script>
+</head>
+<body class="login">
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/aa.svg" width="44" height="32" alt="Abhishek Anand"> Portfolio admin</a>
+      <a class="view" href="index.html">View site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+
+  <main class="login-layout wrap">
+    <section class="sign-in" aria-labelledby="title">
+      <p class="kicker">Owner access</p>
+      <h1 id="title">Sign in<span>.</span></h1>
+      <p>Manage your projects and read messages from visitors.</p>
+      <form id="login-form" method="post" action="api/auth/login">
+        <fieldset disabled>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" required maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false">
+          <label for="password">Password</label>
+          <div class="password">
+            <input type="password" id="password" name="password" required maxlength="128" autocomplete="current-password">
+            <button type="button" class="bare" id="toggle" aria-controls="password" aria-label="Show password">Show</button>
+          </div>
+          <button type="submit" class="primary">
+            <span>Sign in</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+          </button>
+        </fieldset>
+        <p id="login-status" role="status"></p>
+        <a class="retry" href="login.html" hidden>Try again</a>
+        <noscript>Enable JavaScript to sign in.</noscript>
+      </form>
+    </section>
+    <div class="blueprint" aria-hidden="true">
+      <svg viewBox="0 0 460 460" fill="none" stroke="currentColor" stroke-width=".9">
+        <defs>
+          <ellipse id="loop" rx="161" ry="57" cx="31" cy="-33"/>
+          <g id="arc">
+            <use href="#loop"/>
+            <use href="#loop" transform="rotate(4)"/>
+            <use href="#loop" transform="rotate(8)"/>
+            <use href="#loop" transform="rotate(12)"/>
+            <use href="#loop" transform="rotate(16)"/>
+          </g>
+          <g id="turn">
+            <use href="#arc"/>
+            <use href="#arc" transform="rotate(20)"/>
+            <use href="#arc" transform="rotate(40)"/>
+          </g>
+        </defs>
+        <g transform="translate(230 230)">
+          <use href="#turn"/>
+          <use href="#turn" transform="rotate(60)"/>
+          <use href="#turn" transform="rotate(120)"/>
+          <use href="#turn" transform="rotate(180)"/>
+          <use href="#turn" transform="rotate(240)"/>
+          <use href="#turn" transform="rotate(300)"/>
+        </g>
+        <path d="M12 19h14m-7-7v14M434 19h14m-7-7v14M12 441h14m-7-7v14M434 441h14m-7-7v14" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
